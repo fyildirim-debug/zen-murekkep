@@ -55,3 +55,7 @@ Profil klasöründen `chrome/userChrome.css`, `chrome/userContent.css` ve `user.
 | Vurgu | `#e0704a` | Tek vurgu rengi |
 
 Renkleri değiştirmek için `chrome/userChrome.css` başındaki `--m-*` değişkenlerini ve `user.js` içindeki `zen.theme.accent-color` değerini düzenle.
+
+## Lisans
+
+[MIT](LICENSE)
