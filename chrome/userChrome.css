@@ -1,0 +1,174 @@
+/* Murekkep - Zen Browser 1.24 arayuz temasi
+   Geri almak icin: bu dosyayi sil ve Zen'i yeniden baslat. */
+
+:root {
+  --m-bg: #141413;   /* zemin */
+  --m-sf: #1f1e1c;   /* secili sekme, panel */
+  --m-sf2: #262522;  /* uzerine gelme */
+  --m-tx: #ecebe6;   /* metin */
+  --m-mt: #8f8d86;   /* soluk metin */
+  --m-ln: #2e2d2a;   /* ince cizgi */
+  --m-ac: #e0704a;   /* tek vurgu rengi */
+
+  --zen-primary-color: var(--m-ac) !important;
+  --zen-colors-border: var(--m-ln) !important;
+  --zen-colors-border-contrast: var(--m-ln) !important;
+  --zen-big-shadow: none !important;
+  --zen-grain-alpha: 0 !important;
+  --zen-urlbar-background: var(--m-bg) !important;
+  --zen-dialog-background: var(--m-sf) !important;
+  --zen-themed-toolbar-bg-transparent: var(--m-bg) !important;
+  --zen-toolbar-element-bg: var(--m-sf) !important;
+  --zen-toolbar-element-bg-hover: var(--m-sf2) !important;
+
+  --toolbox-textcolor: var(--m-tx) !important;
+  --toolbar-color-scheme: dark !important;
+  --toolbarbutton-background-color-hover: var(--m-sf2) !important;
+  --toolbarbutton-background-color-active: var(--m-sf) !important;
+  --toolbar-field-background-color: var(--m-sf) !important;
+  --toolbar-field-focus-background-color: var(--m-sf) !important;
+
+  --arrowpanel-background: var(--m-sf) !important;
+  --arrowpanel-color: var(--m-tx) !important;
+  --arrowpanel-border-color: var(--m-ln) !important;
+  --panel-separator-color: var(--m-ln) !important;
+
+  --tab-background-color-selected: var(--m-sf) !important;
+  --tab-background-color-hover: var(--m-sf2) !important;
+  --tab-min-height: 30px;
+
+  --focus-outline-color: var(--m-ac) !important;
+}
+
+/* Calisma alani gradyani yerine duz murekkep zemin */
+#zen-browser-background,
+#zen-toolbar-background {
+  --zen-main-browser-background: var(--m-bg) !important;
+  --zen-main-browser-background-old: var(--m-bg) !important;
+  --zen-main-browser-background-toolbar: var(--m-bg) !important;
+  --zen-main-browser-background-toolbar-old: var(--m-bg) !important;
+  --zen-grain-alpha: 0 !important;
+}
+
+/* ---- Sekmeler ---- */
+#tabbrowser-tabs .tabbrowser-tab:not([zen-essential]) {
+  & .tab-label {
+    color: var(--m-mt);
+  }
+
+  &:hover .tab-background {
+    background: var(--m-sf2) !important;
+  }
+
+  &:is([selected], [visuallyselected]) {
+    & .tab-background {
+      background: var(--m-sf) !important;
+      box-shadow: none !important;
+      outline: 1px solid var(--m-ln) !important;
+      outline-offset: -1px;
+    }
+    & .tab-label {
+      color: var(--m-tx);
+    }
+  }
+}
+
+/* Sabitlenmis (essentials) simgeler: ince cerceve, golge yok */
+#zen-essentials .tabbrowser-tab {
+  & .tab-background {
+    box-shadow: none !important;
+    outline: 1px solid var(--m-ln) !important;
+    outline-offset: -1px;
+  }
+  &[visuallyselected] .tab-background {
+    outline-color: var(--m-ac) !important;
+  }
+}
+
+/* Calisma alani adinin yaninda vurgu noktasi */
+.zen-current-workspace-indicator-name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--m-ac);
+  vertical-align: middle;
+}
+
+/* ---- Kenar cubugu duzeni ----
+   Ustte: Yeni sekme + acik sekmeler
+   Altta: Space etiketi, hemen altinda klasorler/sabitlenmisler
+   Zen'in DOM sirasi: Space, [sabitlenmisler, acik sekmeler], bos alan.
+   Space sekme listesinin disinda oldugu icin acik sekmeler bolumu
+   listeden cikarilip zen-workspace'in ustune sabitlenir. */
+
+/* Bos alan en uste gecip kalan yeri doldurur, gerisini asagi iter */
+zen-workspace > .zen-workspace-empty-space,
+zen-workspace > .zen-workspace-scroll-to-tab {
+  order: -1;
+}
+
+zen-workspace > .zen-current-workspace-indicator {
+  order: 1;
+  flex: 0 0 auto !important;
+  border-top: 1px solid var(--m-ln);
+}
+
+zen-workspace > arrowscrollbox.workspace-arrowscrollbox {
+  order: 2;
+  flex: 0 1 auto;
+  min-height: 0;
+  position: static !important;
+}
+
+/* Acik sekmeler: zen-workspace'in ustune sabit, uzarsa kendi icinde kayar */
+zen-workspace .zen-workspace-normal-tabs-section {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  max-height: 60%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  z-index: 1;
+}
+
+/* ---- Icerik cercevesi: golgesiz, ince cizgi ---- */
+#tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
+  box-shadow: none !important;
+  outline: 1px solid var(--m-ln);
+  outline-offset: -1px;
+}
+
+/* ---- Adres cubugu ---- */
+#urlbar:not([breakout-extend]) .urlbar-background {
+  background: var(--m-sf) !important;
+  border: none !important;
+}
+
+#urlbar[breakout-extend] .urlbar-background {
+  background-color: var(--m-bg) !important;
+  box-shadow: none !important;
+  outline: 1px solid var(--m-ac) !important;
+  outline-offset: -1px;
+}
+
+#urlbar .urlbarView-row[selected] .urlbarView-row-inner,
+#urlbar .urlbarView-row:hover .urlbarView-row-inner {
+  background: var(--m-sf2) !important;
+}
+
+/* ---- Menuler ve paneller ---- */
+menupopup,
+panel {
+  --panel-background: var(--m-sf) !important;
+  --panel-color: var(--m-tx) !important;
+  --panel-border-color: var(--m-ln) !important;
+  --panel-shadow: none !important;
+}
+
+menupopup menuitem[_moz-menuactive],
+menupopup menu[_moz-menuactive] {
+  background-color: var(--m-sf2) !important;
+}

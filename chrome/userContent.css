@@ -1,0 +1,22 @@
+/* Murekkep - sayfa ici dokunuslar (yalniz kaydirma cubugu ve secim rengi)
+   Geri almak icin: bu dosyayi sil ve Zen'i yeniden baslat. */
+
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4843 transparent;
+}
+
+::selection {
+  background-color: #e0704a;
+  color: #141413;
+}
+
+/* Zen'in kendi ic sayfalari (about:*) */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #141413 !important;
+    --in-content-box-background: #1f1e1c !important;
+    --in-content-border-color: #2e2d2a !important;
+    --in-content-page-color: #ecebe6 !important;
+  }
+}
