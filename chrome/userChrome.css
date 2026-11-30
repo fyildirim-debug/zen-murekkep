@@ -1,4 +1,4 @@
-/* Murekkep - Zen Browser 1.24 arayuz temasi
+/* Murekkep - Zen Browser 1.24/1.25 arayuz temasi
    Geri almak icin: bu dosyayi sil ve Zen'i yeniden baslat. */
 
 :root {
@@ -100,38 +100,53 @@
 /* ---- Kenar cubugu duzeni ----
    Ustte: Yeni sekme + acik sekmeler
    Altta: Space etiketi, hemen altinda klasorler/sabitlenmisler
-   Zen'in DOM sirasi: Space, [sabitlenmisler, acik sekmeler], bos alan.
-   Space sekme listesinin disinda oldugu icin acik sekmeler bolumu
-   listeden cikarilip zen-workspace'in ustune sabitlenir. */
-
-/* Bos alan en uste gecip kalan yeri doldurur, gerisini asagi iter */
-zen-workspace > .zen-workspace-empty-space,
-zen-workspace > .zen-workspace-scroll-to-tab {
-  order: -1;
-}
-
-zen-workspace > .zen-current-workspace-indicator {
-  order: 1;
-  flex: 0 0 auto !important;
-  border-top: 1px solid var(--m-ln);
-}
+   Zen'in DOM sirasi: Space, arrowscrollbox[sabitlenmisler, acik sekmeler], bos alan.
+   Acik sekmeler ve klasorler ayni kayan listede (arrowscrollbox) kalir:
+   once acik sekmeler, en altta klasorler. Liste tasarsa tek parca kayar,
+   ust uste binme olmaz. Space etiketi akistan cikarilip CSS anchor ile
+   klasor bolumunun hemen ustune baglanir; klasor bolumu ona yer acar. */
 
 zen-workspace > arrowscrollbox.workspace-arrowscrollbox {
-  order: 2;
-  flex: 0 1 auto;
-  min-height: 0;
+  order: 0 !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
   position: static !important;
 }
 
-/* Acik sekmeler: zen-workspace'in ustune sabit, uzarsa kendi icinde kayar */
+/* Bos alanin isi slot icindeki auto bosluga gecti. xul.css flex degerini
+   agent !important ile kilitledigi icin yukseklik max-height ile sifirlanir. */
+zen-workspace > .zen-workspace-empty-space {
+  order: 2 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+}
+
 zen-workspace .zen-workspace-normal-tabs-section {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  max-height: 60%;
-  overflow-y: auto;
-  scrollbar-width: thin;
+  order: 0 !important;
+  position: static !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+zen-workspace .zen-workspace-pinned-tabs-section {
+  order: 1 !important;
+  margin-top: auto !important;
+  padding-top: 45px !important; /* Space etiketinin yeri */
+  anchor-name: --m-pins;
+}
+
+zen-workspace > .zen-current-workspace-indicator {
+  position: absolute !important;
+  position-anchor: --m-pins;
+  top: anchor(top) !important;
+  bottom: auto !important;
+  inset-inline: 0 !important;
+  margin: 0 !important;
+  flex: none !important;
   z-index: 1;
+  background: var(--m-bg);
+  border-top: 1px solid var(--m-ln);
+  position-visibility: anchors-visible;
 }
 
 /* ---- Icerik cercevesi: golgesiz, ince cizgi ---- */

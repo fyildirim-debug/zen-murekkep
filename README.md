@@ -2,13 +2,13 @@
 
 Zen Browser için sade, koyu bir arayüz teması: düz mürekkep zemin, tek turuncu vurgu, ince çizgiler, gölge yok.
 
-Zen Browser **1.24** sürümünde yazıldı ve denendi. Zen'in iç yapısı sürümden sürüme değiştiği için başka sürümlerde bazı kurallar tutmayabilir.
+Zen Browser **1.24** sürümünde yazıldı, **1.25** sürümünde denendi. Zen'in iç yapısı sürümden sürüme değiştiği için başka sürümlerde bazı kurallar tutmayabilir.
 
 ## Neler değişiyor
 
 - **Renk:** Çalışma alanı renk geçişi yerine düz koyu zemin (`#141413`), tek vurgu rengi (`#e0704a`).
 - **Sekmeler:** 30px satır yüksekliği; seçili sekme hafif açık zemin ve ince çerçeveyle belirgin.
-- **Kenar çubuğu düzeni:** Üstte "Yeni sekme" ve açık sekmeler, altta çalışma alanı adı ve hemen altında klasörler / sabitlenmiş sekmeler.
+- **Kenar çubuğu düzeni:** Üstte "Yeni sekme" ve açık sekmeler, altta çalışma alanı adı ve hemen altında klasörler / sabitlenmiş sekmeler. Hepsi tek listede olduğu için klasörler açılıp liste uzayınca üst üste binmez, liste tek parça kayar.
 - **Çalışma alanı adı:** Yanında turuncu nokta.
 - **Adres çubuğu:** Kenar çubuğunda değil, üstteki araç çubuğunda. Yazmaya başlayınca ortada, turuncu ince çerçeveyle açılır.
 - **İçerik çerçevesi:** Sayfa çevresindeki boşluk 4px, köşeler 6px, gölge yok.
@@ -40,7 +40,7 @@ Profil klasöründen `chrome/userChrome.css`, `chrome/userContent.css` ve `user.
 
 - `user.js` her açılışta yeniden uygulanır. Vurgu rengi, boşluk, köşe ve adres çubuğu konumunu Zen ayarlarından değiştirirsen bir sonraki açılışta geri döner; değiştirmek için `user.js` dosyasını düzenle.
 - Çalışma alanına renk geçişi seçsen de zemin düz koyu kalır.
-- Kenar çubuğu düzeni Zen'in kendi yerleşimini zorlar: açık sekmeler kenar çubuğunun %60'ını geçerse kendi içinde kayar; sekmeleri gruplar arasında sürüklerken bırakma yeri kayabilir.
+- Kenar çubuğu düzeni Zen'in kendi yerleşimini zorlar; çalışma alanı adını klasörlerin üstüne bağlamak için CSS anchor positioning kullanır (Zen 1.25 / Gecko 161'de var). Sekmeleri gruplar arasında sürüklerken bırakma yeri kayabilir.
 
 ## Renkler
 
